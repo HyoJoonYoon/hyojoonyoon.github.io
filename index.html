@@ -174,7 +174,9 @@
 #real .infra-footer{background:#edf5f5;border:1px solid #d5e6e6;border-radius:10px;padding:12px;margin-top:16px}
 @media(min-width:901px){
   #real .infra-panel{min-height:350px}
-  #real .infra-panel:not(:has(details[open])){min-height:350px}
+  #real .infra-panels:not(:has(details[open])){align-items:stretch}
+  #real .infra-panels:not(:has(details[open])) .infra-panel > details{margin-top:auto}
+  #real .infra-panels:not(:has(details[open])) .infra-panel > :has(+ details){margin-bottom:14px}
   #real .infra-ir .infra-flow{flex:1;min-height:140px}
   #real .infra-panel details{flex-shrink:0}
 }
