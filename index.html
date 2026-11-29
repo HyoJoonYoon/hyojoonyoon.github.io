@@ -214,6 +214,26 @@
 .overview-note{font-size:11px;margin-top:6px;color:var(--muted)}
 @media(max-width:650px){.career-overview{padding:14px}.overview-heading h3{font-size:18px}.overview-heading p{font-size:11px}}
 
+
+/* Interactive career dashboard */
+.overview-kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:13px 0 14px}
+.overview-kpi{display:flex;flex-direction:column;justify-content:center;min-width:0;border:1px solid var(--line);border-radius:11px;background:#f8fbfb;padding:11px 15px;line-height:1.4}
+.overview-kpi>span{font-size:12px;color:var(--muted);font-weight:700}
+.overview-kpi>strong{font-size:25px;color:var(--accent);font-weight:800;letter-spacing:-.055em;font-variant-numeric:tabular-nums;margin:4px 0 2px}
+.overview-kpi>small{font-size:10px;color:var(--muted)}
+.overview-controls{display:flex;align-items:center;justify-content:space-between;gap:6px 12px;flex-wrap:wrap}
+.overview-filters{display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+.overview-filters button{padding:5px 12px;background:white;color:var(--muted);border:1px solid var(--line);border-radius:7px;font-size:12px;font-weight:700;line-height:1.5;min-height:30px}
+.overview-filters button[aria-pressed="true"]{color:#fff;background:var(--accent);border-color:var(--accent)}
+.overview-filters button:hover:not(:disabled):not([aria-pressed="true"]){background:#e9f4f3;color:var(--accent)}
+.overview-filters button:disabled{opacity:.38;cursor:default}
+.overview-count{font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums}
+.overview-chart g[tabindex]{cursor:pointer;outline:none}
+.overview-chart g[tabindex]:focus-visible rect,.overview-chart g[aria-pressed="true"] rect{stroke-width:2}
+.overview-detail{min-height:19px;margin-top:1px;color:var(--accent);font-size:12px;font-weight:650;overflow-wrap:anywhere}
+.overview-note{margin-top:3px}
+@media(max-width:540px){.overview-kpis{gap:6px;margin:10px 0}.overview-kpi{padding:9px 7px}.overview-kpi>span{font-size:10px}.overview-kpi>strong{font-size:19px}.overview-kpi>small{font-size:9px}.overview-filters button{padding:5px 9px;font-size:11px}}
+
 </style>
 </head>
 <body>
@@ -228,7 +248,12 @@
 <article class="card"><div class="skill-index">05</div><h3>IR 및 투자검토</h3><p>투자 대상 기업의 재무제표 및 재무구조 분석, IR 자료 작성, 투자자 대응 및 투자계약 후속 실무.</p><div class="skill-tags"><span class="tag">재무분석</span><span class="tag">IR</span><span class="tag">RCPS</span></div></article>
 <article class="card"><div class="skill-index">06</div><h3>관계회사 운영관리</h3><p>회계·세무, 인사·급여, 자금관리, 법인행정 및 정부지원사업 사업비 집행·정산 등 기업 운영관리 전반.</p><div class="skill-tags"><span class="tag">WEHAGO</span><span class="tag">운영관리</span><span class="tag">정부지원사업</span></div></article>
 </div></div></section>
-<section class="section" id="career"><div class="shell"><div class="section-head"><div><div class="eyebrow">02 / 경력</div><h2>경력사항</h2><p>경영기획 직무를 중심으로 쌓아온 실무 경험입니다.</p></div><button class="btn" data-pdf="">상세 경력기술서 ↓</button></div><article class="career-overview" id="career-overview" aria-labelledby="overview-title"><div class="overview-heading"><div><h3 id="overview-title">커리어 타임라인</h3><p>학력, 군복무, 실무 경력과 자격 취득을 시간순으로 정리했습니다.</p></div><div class="overview-legend" aria-label="범례"><span data-category="education"><i></i>학력</span><span data-category="military"><i></i>군복무</span><span data-category="career"><i></i>경력</span><span data-category="certificate"><i></i>자격증</span><span data-category="other"><i></i>기타</span></div></div><div class="overview-scroll" tabindex="0" role="region" aria-label="연도별 이력 타임라인, 가로 스크롤 가능"><div class="overview-chart" id="overview-chart"></div></div><p class="overview-note">막대는 기간, 점은 취득 시점입니다. 항목에 마우스를 올리면 상세 날짜를 확인할 수 있습니다. 모바일에서는 좌우로 스크롤하세요.</p><noscript><p>타임라인을 보려면 JavaScript를 활성화해 주세요.</p></noscript></article>
+<section class="section" id="career"><div class="shell"><div class="section-head"><div><div class="eyebrow">02 / 경력</div><h2>경력사항</h2><p>경영기획 직무를 중심으로 쌓아온 실무 경험입니다.</p></div><button class="btn" data-pdf="">상세 경력기술서 ↓</button></div><article class="career-overview" id="career-overview" aria-labelledby="overview-title"><div class="overview-heading"><div><h3 id="overview-title">커리어 대시보드 <span style="font-size:11px;font-weight:600;color:var(--muted);letter-spacing:0">Career Dashboard</span></h3><p>핵심 이력과 자격 취득 현황을 한눈에 확인할 수 있습니다.</p></div><div class="overview-legend" aria-label="범례"><span data-category="education"><i></i>학력</span><span data-category="military"><i></i>군복무</span><span data-category="career"><i></i>경력</span><span data-category="certificate"><i></i>자격증</span><span data-category="other"><i></i>기타</span></div></div><div class="overview-kpis" id="overview-kpis" aria-label="전체 커리어 요약">
+<div class="overview-kpi"><span>실무 경력</span><strong id="overview-duration">—</strong><small>재직기간 합산 · 약</small></div>
+<div class="overview-kpi"><span>근무 기업</span><strong id="overview-companies">—</strong><small>실제 재직 기업 수</small></div>
+<div class="overview-kpi"><span>직무 관련 자격증</span><strong id="overview-certificates">—</strong><small>운전면허·어학 제외</small></div></div>
+<div class="overview-controls"><div class="overview-filters" role="group" aria-label="이력 분류 필터" id="overview-filters"><button type="button" data-filter="all" aria-pressed="true">전체</button><button type="button" data-filter="education" aria-pressed="false">학력</button><button type="button" data-filter="military" aria-pressed="false">군복무</button><button type="button" data-filter="career" aria-pressed="false">경력</button><button type="button" data-filter="certificate" aria-pressed="false">자격증</button><button type="button" data-filter="other" aria-pressed="false">기타</button></div><span id="overview-count" class="overview-count" aria-live="polite"></span></div>
+<div class="overview-scroll" tabindex="0" role="region" aria-label="연도별 이력 타임라인, 가로 스크롤 가능"><div class="overview-chart" id="overview-chart"></div></div><div class="overview-detail" id="overview-detail" aria-live="polite">항목을 선택하면 상세 날짜를 확인할 수 있습니다.</div><p class="overview-note">막대는 기간, 점은 취득 시점입니다. 상단 지표는 전체 이력 기준이며, 연도만 확인된 항목은 연도까지만 표시합니다. 모바일에서는 좌우로 스크롤하세요.</p><noscript><p>타임라인을 보려면 JavaScript를 활성화해 주세요.</p></noscript></article>
 <script type="application/json" id="career-overview-data">[{"category":"education","name":"충주대원고등학교","start":"2012","end":"2015"},{"category":"military","name":"군복무","start":"2017","end":"2019"},{"category":"certificate","name":"자동차운전면허 2종 보통","start":"2022.08","end":""}]</script>
 <div class="timeline">
 <article class="job"><div class="job-meta"><time>2026.01.26 – 2026.04.30</time><h3>디지털퍼스트㈜</h3><p>경영기획본부 · 팀원<br>광고대행업</p></div><div class="job-body"><h4>경영실적 분석 및 단기 손익 전망</h4><ul><li>디지털퍼스트·디지털트리니티 2개 법인의 매출·비용·손익 분석 및 격주 경영실적 보고</li><li>전년 동기 대비 실적 증감 및 주요 손익 변동요인 분석</li><li>향후 3개월 예상 매출·비용 및 손익 산출</li><li>주요 판관비 항목별 연간 예상액 산정 및 예산 검토자료 작성</li><li>계약금액·기간·여신 조건 검토, 내부 품의 대조 및 날인</li></ul><details><summary>업무 상세 보기</summary><div class="career-detail"><div class="career-detail-item"><h5>경영실적 분석 및 손익 전망</h5><p>부서별 Google 스프레드시트의 실적 자료를 취합해 두 법인의 매출·비용·손익을 분석했습니다. 전년 동기 대비 증감 내역과 주요 손익 변동요인을 파악하고, 예상 매출·비용 발생계획 및 주요 변동사항을 반영해 향후 3개월의 손익 전망을 산출했습니다. 이를 격주 경영실적 보고자료에 반영했습니다.</p></div><div class="career-detail-item"><h5>연간 판관비 예상액 산정</h5><p>인건비, 지급수수료, 임차료, 복리후생비 등 주요 비용을 고정적으로 발생하는 비용과 변동 가능성이 있는 비용으로 구분했습니다. 항목별 발생 특성을 고려해 연간 예상액을 산정하고 전체 판관비 규모와 항목별 지출액을 비교·검토할 수 있도록 예산 검토자료를 작성했습니다.</p></div><div class="career-detail-item"><h5>계약서 검토 및 날인</h5><p>계약 주체, 계약기간, 계약금액, 여신 조건 등 주요 계약 조건을 검토하고 내부 품의와의 일치 여부를 확인했습니다. 추가 확인이 필요한 사항은 유관부서와 조율하고 내부 승인 절차에 따라 날인 및 계약서 처리를 진행했습니다.</p></div></div></details></div></article>
@@ -272,14 +297,26 @@ document.querySelectorAll('[data-pdf]').forEach(btn=>btn.addEventListener('click
 (function renderCareerOverview(){
  const root=document.getElementById('overview-chart');if(!root)return;
  const categories={education:'학력',military:'군복무',career:'경력',certificate:'자격증',other:'기타'};
- function date(raw){const m=String(raw||'').trim().match(/^(\d{4})(?:[.\-/](\d{1,2})(?:[.\-/](\d{1,2}))?)?$/);if(!m)return null;const y=+m[1],mo=+(m[2]||1),d=+(m[3]||1);if(y<1900||y>2200||mo<1||mo>12||d<1||d>31)return null;const dt=new Date(Date.UTC(y,mo-1,d));if(dt.getUTCMonth()!==mo-1||dt.getUTCDate()!==d)return null;return {year:y,pos:y+(dt-Date.UTC(y,0,1))/(Date.UTC(y+1,0,1)-Date.UTC(y,0,1)),label:String(y)+(m[2]?'.'+String(mo).padStart(2,'0'):'')+(m[3]?'.'+String(d).padStart(2,'0'):'')};}
+ function date(raw){const m=String(raw||'').trim().match(/^(\d{4})(?:[.\-/](\d{1,2})(?:[.\-/](\d{1,2}))?)?$/);if(!m)return null;const y=+m[1],mo=+(m[2]||1),d=+(m[3]||1);if(y<1900||y>2200||mo<1||mo>12||d<1||d>31)return null;const dt=new Date(Date.UTC(y,mo-1,d));if(dt.getUTCMonth()!==mo-1||dt.getUTCDate()!==d)return null;return {year:y,ms:dt.getTime(),precise:!!m[3],pos:y+(dt-Date.UTC(y,0,1))/(Date.UTC(y+1,0,1)-Date.UTC(y,0,1)),label:String(y)+(m[2]?'.'+String(mo).padStart(2,'0'):'')+(m[3]?'.'+String(d).padStart(2,'0'):'')};}
  const events=[];
+ const filters=document.getElementById('overview-filters'),count=document.getElementById('overview-count'),detail=document.getElementById('overview-detail');
  function add(category,name,start,end){const a=date(start),b=end?date(end):null;if(!a||!name||end&&(!b||b.pos<a.pos))return;events.push({category:categories[category]?category:'other',name:String(name),start:a,end:b});}
  function range(value){const m=String(value||'').match(/(\d{4}(?:[.\-/]\d{1,2}){0,2})\s*[–—~]\s*(\d{4}(?:[.\-/]\d{1,2}){0,2})/);return m?[m[1],m[2]]:[];}
  document.querySelectorAll('#career .job').forEach(j=>{const d=range(j.querySelector('.job-meta time')?.textContent);if(d.length)add('career',j.querySelector('.job-meta h3')?.textContent.trim(),...d);});
  document.querySelectorAll('#credentials .edu-card .edu-top').forEach(j=>{const d=range(j.querySelector('p')?.textContent);if(d.length)add('education',j.querySelector('h3')?.textContent.trim(),...d);});
  document.querySelectorAll('#credentials .edu-grid article:not(.edu-card) .cred-row').forEach(j=>{add('certificate',j.querySelector('b')?.textContent.trim(),j.querySelector('span')?.textContent.trim());});
  try{const rows=JSON.parse(document.getElementById('career-overview-data').textContent);if(Array.isArray(rows))rows.forEach(e=>add(e.category,e.name,e.start,e.end));}catch(e){console.warn('Career timeline extra entries:',e);}
+ // Derive the headline measures from the same records as the timeline.
+ const careers=events.filter(e=>e.category==='career'&&e.end);
+ const intervals=careers.map(e=>[e.start.ms,e.end.ms+86400000]).sort((a,b)=>a[0]-b[0]);
+ const merged=[];
+ for(const i of intervals){const last=merged[merged.length-1];if(last&&i[0]<=last[1])last[1]=Math.max(last[1],i[1]);else merged.push(i.slice());}
+ const days=merged.reduce((a,i)=>a+(i[1]-i[0])/86400000,0),months=Math.round(days/(365.2425/12));
+ const duration=months>=12?Math.floor(months/12)+'년'+(months%12?' '+months%12+'개월':''):months+'개월';
+ document.getElementById('overview-duration').textContent=duration;
+ document.getElementById('overview-companies').textContent=new Set(careers.map(e=>e.name.trim())).size+'개사';
+ const certs=events.filter(e=>e.category==='certificate'&&!/운전면허|TOEIC|TOEFL|JLPT|OPIC|HSK|IELTS|어학/i.test(e.name));
+ document.getElementById('overview-certificates').textContent=new Set(certs.map(e=>e.name.trim())).size+'개';
  if(!events.length){root.textContent='등록된 이력이 없습니다.';return;}
 
  const first=Math.min(...events.map(e=>e.start.year)),last=Math.max(new Date().getFullYear(),...events.map(e=>(e.end||e.start).year)),span=last-first+1;
@@ -320,13 +357,17 @@ document.querySelectorAll('[data-pdf]').forEach(btn=>btn.addEventListener('click
  const drawPeriods=periods.slice().sort((a,b)=>(a.category==='military'?1:0)-(b.category==='military'?1:0));
  for(const e of drawPeriods){
   const [c]=colors[e.category];const h=barHeight[e.category]||14;
-  const rect=make('rect',{x:x(e.start),y:baseline-h,width:Math.max(2,x(e.end)-x(e.start)),height:h,rx:2,fill:c,opacity:e.category==='military'?.8:.37});
+  const rect=make('rect',{'data-event-category':e.category,x:x(e.start),y:baseline-h,width:Math.max(2,x(e.end)-x(e.start)),height:h,rx:2,fill:c,opacity:e.category==='military'?.8:.37});
   rect.append(make('title',{},e.name+' | '+e.start.label+' ~ '+e.end.label));svg.append(rect);
  }
  for(const e of sorted){
   const [c,bg]=colors[e.category];const h=e.end?(barHeight[e.category]||14):0;
   const py=baseline-h,ly=baseline-46-e.lane*31,tip=Math.max(e.labelX+8,Math.min(e.labelX+e.width-8,e.anchor));
-  const g=make('g',{'aria-label':e.name+' '+e.start.label+(e.end?' ~ '+e.end.label:'')});
+  const periodLabel=e.start.label+(e.end?' ~ '+e.end.label:'');
+  const g=make('g',{'data-event-category':e.category,'aria-label':e.name+' '+periodLabel,tabindex:0,role:'button','aria-pressed':'false'});
+  const select=()=>{svg.querySelectorAll('g[aria-pressed="true"]').forEach(a=>a.setAttribute('aria-pressed','false'));g.setAttribute('aria-pressed','true');detail.textContent=categories[e.category]+' · '+e.name+' | '+periodLabel;};
+  g.addEventListener('click',select);g.addEventListener('focus',()=>{detail.textContent=categories[e.category]+' · '+e.name+' | '+periodLabel;});
+  g.addEventListener('keydown',ev=>{if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();select();}});
   g.append(make('title',{},e.name+' | '+e.start.label+(e.end?' ~ '+e.end.label:'')));
   g.append(make('path',{d:'M '+e.anchor+' '+py+' V '+(ly+26)+' L '+tip+' '+(ly+23),fill:'none',stroke:c,'stroke-width':1,'stroke-opacity':.75}));
   g.append(make('circle',{cx:e.anchor,cy:py,r:2.5,fill:'#fff',stroke:c,'stroke-width':1.1}));
@@ -337,6 +378,16 @@ document.querySelectorAll('[data-pdf]').forEach(btn=>btn.addEventListener('click
   g.append(txt);svg.append(g);
  }
  root.append(svg);
+ const buttons=[...filters.querySelectorAll('button[data-filter]')];
+ function applyFilter(value){
+  buttons.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.filter===value)));
+  svg.querySelectorAll('[data-event-category]').forEach(el=>{const visible=value==='all'||el.getAttribute('data-event-category')===value;el.style.display=visible?'':'none';if(el.getAttribute('role')==='button')el.setAttribute('aria-pressed','false');});
+  const visible=events.filter(e=>value==='all'||e.category===value).length;
+  count.textContent=visible+'개 이력 표시';
+  detail.textContent='항목을 선택하면 상세 날짜를 확인할 수 있습니다.';
+ }
+ buttons.forEach(b=>{const value=b.dataset.filter;b.disabled=value!=='all'&&!events.some(e=>e.category===value);b.addEventListener('click',()=>applyFilter(value));});
+ applyFilter('all');
 })();
 </script>
 </body></html>
